@@ -16,6 +16,48 @@
   <!-- Continuous Diagonal Falling Dark Pink Hearts Background -->
   <canvas id="hearts-canvas" aria-hidden="true"></canvas>
 
+  <!-- CUTE 3D LOCKSCREEN OVERLAY (Passcode: 1011) -->
+  <div
+    class="lockscreen-overlay"
+    id="lockscreen"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lockscreen-title"
+  >
+    <div class="lockscreen-card" id="lockscreen-card">
+      <div class="lock-icon-badge" id="lock-icon-badge" aria-hidden="true">🔒</div>
+      <span class="section-pill">Shivam ♥ Anjali</span>
+      <h2 id="lockscreen-title" class="lockscreen-title">Enter Secret Code</h2>
+      <p class="lockscreen-sub">A little surprise is waiting inside for Anjali 💖</p>
+
+      <div class="pin-dots" id="pin-dots" aria-label="4-digit passcode progress">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <p class="lockscreen-feedback" id="lockscreen-feedback" aria-live="polite">
+        Type or tap the 4-digit code
+      </p>
+
+      <div class="keypad" id="lockscreen-keypad" role="group" aria-label="Passcode keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn key-action" data-key="clear" aria-label="Clear code">C</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-action" data-key="back" aria-label="Delete last digit">⌫</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Soft Ambient Floating Decorative Clouds & Sparkles -->
   <div class="ambient-layer" aria-hidden="true">
     <span class="ambient-orb orb-1"></span>
@@ -29,6 +71,7 @@
     <a href="#cue-cards" class="nav-link">Cue Cards</a>
     <a href="#love-meter" class="nav-link">Love Meter</a>
     <a href="#gallery-widget" class="nav-link">Gallery</a>
+    <a href="#message-for-u" class="nav-link">Message</a>
     <button type="button" class="nav-pill-btn" id="nav-open-gallery">
       <span class="btn-sparkle">✨</span> Memories
     </button>
@@ -255,20 +298,38 @@
       </div>
     </section>
 
-<div class="cue-card message-card section">
-      <div class="cue-face cue-front">
-          <h3>Message For U💌</h3>
-        <span class="cue-question">Hiii mere bache ❤️<br>
-How are you? Hope you are doing great i just want to share my feelings with you through this small msg and i will try best mai jitna feel krta hu uska atleast 1% bta pau sooooo when I first met you, I had no idea I was gonna get this attached to you 
-As the days went by I could feel myself slowly falling in love with you sooo sooo sooo fucking hard I think about you all the time from the moment I wake up to the moment I fall sleep every second every min every hour I think about you I realize that you are the one that holds the key to my heart Seeing your smile literally changes my whole day Just know I will never let go of you and my feelings will never disappear I wish I was able to explain how wonderful you are to me i can  look at you whole day and never get tired of your beauty the sounds of your voice gives me butterflies How hearing your laugh makes me smile I wish I could also tell you how much I love you  but kasam se yrr mere pass words nhi hai 
-And even if I could put the words together to tell you these things it wouldn't come anywhere near to show you how much you mean to me. i may not be the most perfect boy or the most amazing person but i'll put my all into our relationship i will be always available for you no matter how hard life gets mai hamesha sath milu ga puri duniya bhi agar apke khilaf hogi to mai puri duniya ke khilaf hou ga <br>
-I <br>
-LOVE <br>
-YOU <br>
-MERE BACHE💗 <br>
-I love you soooooooooooooooooooooooooooooooooooooooooooooo much💗💗</span>
+    <!-- MESSAGE FOR U SECTION (ABOVE FOOTER) -->
+    <section id="message-for-u" class="section message-section">
+      <div class="message-card tilt-card reveal" data-tilt-max="4">
+        <div class="message-seal" aria-hidden="true">💌</div>
+        <div class="message-header">
+          <span class="section-pill">❤️ Straight From Shivam's Heart</span>
+          <h2 class="section-title">Message for U</h2>
+        </div>
+
+        <div class="message-body">
+          <p class="message-greeting">Hiii mere bache ❤️</p>
+          <p>
+            How are you? Hope you are doing great i just want to share my feelings with you through this small msg and i will try best mai jitna feel krta hu uska atleast 1% bta pau sooooo when I first met you, I had no idea I was gonna get this attached to you
+          </p>
+          <p>
+            As the days went by I could feel myself slowly falling in love with you sooo sooo sooo fucking hard I think about you all the time from the moment I wake up to the moment I fall sleep every second every min every hour I think about you I realize that you are the one that holds the key to my heart Seeing your smile literally changes my whole day Just know I will never let go of you and my feelings will never disappear I wish I was able to explain how wonderful you are to me i can look at you whole day and never get tired of your beauty the sounds of your voice gives me butterflies How hearing your laugh makes me smile I wish I could also tell you how much I love you but kasam se yrr mere pass words nhi hai
+          </p>
+          <p>
+            And even if I could put the words together to tell you these things it wouldn't come anywhere near to show you how much you mean to me. i may not be the most perfect boy or the most amazing person but i'll put my all into our relationship i will be always available for you no matter how hard life gets mai hamesha sath milu ga puri duniya bhi agar apke khilaf hogi to mai puri duniya ke khilaf hou ga
+          </p>
+          <div class="message-climax">
+            <span>I</span>
+            <span>LOVE</span>
+            <span>YOU</span>
+            <span>MERE BACHE❤️</span>
+          </div>
+          <p class="message-ending">
+            I love you soooooooooooooooooooooooooooooooooooooooooooooo much❤️❤️
+          </p>
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- FOOTER -->
     <footer class="site-footer reveal">
@@ -319,6 +380,7 @@ I love you soooooooooooooooooooooooooooooooooooooooooooooo much💗💗</span>
           </h2>
           <p class="gallery-modal-sub">
             Add cute photos &amp; videos, click to view full-screen, or download anytime.
+            <span class="drive-status-pill" id="drive-status-pill">☁️ Drive Ready</span>
           </p>
         </div>
         <button type="button" class="icon-close-btn" id="close-gallery-btn" aria-label="Close Gallery">
@@ -370,7 +432,7 @@ I love you soooooooooooooooooooooooooooooooooooooooooooooo much💗💗</span>
         <h3>No memories in this tab yet</h3>
         <p>Add your favourite photos or videos of Shivam &amp; Anjali to fill this box with love!</p>
         <button type="button" class="btn btn-primary btn-sm" id="empty-upload-btn">
-          ＋ Add First Memory       
+          ＋ Add First Memory
         </button>
       </div>
     </div>

@@ -60,6 +60,162 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+body.is-locked {
+  overflow: hidden;
+}
+
+/* =========================================================
+   CUTE 3D LOCKSCREEN OVERLAY (Passcode: 1011)
+   ========================================================= */
+
+.lockscreen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(155deg, rgba(255, 232, 241, 0.96) 0%, rgba(255, 206, 226, 0.96) 100%);
+  transition: opacity 0.6s var(--ease-spring), transform 0.6s var(--ease-spring), visibility 0.6s;
+}
+
+.lockscreen-overlay.is-unlocked {
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lockscreen-card {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(180deg, #ffffff 0%, #fff4f9 100%);
+  border-radius: 38px;
+  border: 3px solid #ffffff;
+  padding: 34px 28px 30px;
+  text-align: center;
+  box-shadow:
+    0 28px 60px -14px rgba(194, 24, 91, 0.3),
+    0 10px 0 rgba(255, 193, 218, 0.8);
+  animation: heroFloat 4.6s ease-in-out infinite;
+}
+
+.lockscreen-card.is-wrong {
+  animation: meterNopeShake 0.42s ease-in-out 1;
+}
+
+.lock-icon-badge {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ff5c97, var(--dark-pink));
+  color: #ffffff;
+  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 14px 24px -6px rgba(216, 27, 96, 0.48),
+    0 5px 0 #a3134b;
+  transition: transform 0.35s var(--ease-bounce);
+}
+
+.lock-icon-badge.is-open {
+  transform: scale(1.18) rotate(-8deg);
+}
+
+.lockscreen-title {
+  margin-top: 12px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.85rem;
+  color: var(--dark-pink-deep);
+}
+
+.lockscreen-sub {
+  margin-top: 4px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.pin-dots {
+  margin: 22px 0 10px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.pin-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid #f48fb1;
+  background: #fff0f6;
+  transition: transform 0.22s var(--ease-bounce), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pin-dot.is-filled {
+  background: var(--dark-pink);
+  border-color: var(--dark-pink);
+  transform: scale(1.22);
+  box-shadow: 0 4px 10px rgba(216, 27, 96, 0.4);
+}
+
+.pin-dot.is-error {
+  background: #b71c4a;
+  border-color: #b71c4a;
+}
+
+.lockscreen-feedback {
+  min-height: 22px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--dark-pink);
+  margin-bottom: 16px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 270px;
+  margin: 0 auto;
+}
+
+.key-btn {
+  height: 58px;
+  border: 2px solid #ffd0e3;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #fff2f8 100%);
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--dark-pink-deep);
+  cursor: pointer;
+  box-shadow:
+    0 8px 14px -6px rgba(194, 24, 91, 0.2),
+    0 4px 0 #f8b4cf;
+  transition: transform 0.16s var(--ease-bounce), background 0.16s ease, box-shadow 0.16s ease;
+  user-select: none;
+}
+
+.key-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  background: #fff0f6;
+}
+
+.key-btn:active {
+  transform: translateY(2px) scale(0.95);
+  box-shadow: 0 2px 0 #f8b4cf;
+}
+
+.key-btn.key-action {
+  background: #ffe3ef;
+  color: var(--dark-pink);
+  font-size: 1.1rem;
+}
+
 /* =========================================================
    Background Falling Dark Pink Hearts Canvas & Light Orbs
    ========================================================= */
@@ -1162,6 +1318,112 @@ body {
 }
 
 /* =========================================================
+   MESSAGE FOR U SECTION (FLOATING 3D LOVE LETTER)
+   ========================================================= */
+
+.message-card {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  background: linear-gradient(165deg, #ffffff 0%, #fff4f9 100%);
+  border-radius: 42px;
+  padding: 56px 48px 48px;
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 26px 56px -14px rgba(194, 24, 91, 0.25),
+    0 10px 0 rgba(255, 193, 218, 0.78);
+  animation: heroFloat 5.4s ease-in-out infinite;
+  transition: transform 0.24s ease-out, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.message-card:hover {
+  box-shadow:
+    0 34px 66px -14px rgba(194, 24, 91, 0.32),
+    0 12px 0 rgba(255, 179, 210, 0.88);
+}
+
+.message-seal {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ff5c97, var(--dark-pink));
+  border: 3px solid #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 1.85rem;
+  box-shadow:
+    0 14px 24px -6px rgba(216, 27, 96, 0.45),
+    0 5px 0 #a3134b;
+}
+
+.message-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.message-body {
+  background: rgba(255, 242, 248, 0.75);
+  border: 2px solid #ffd5e6;
+  border-radius: 28px;
+  padding: 32px 30px;
+  color: var(--text-main);
+  font-size: 1.07rem;
+  font-weight: 600;
+  line-height: 1.82;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.message-greeting {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--dark-pink);
+}
+
+.message-climax {
+  margin: 10px 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.55rem, 3.8vw, 2.2rem);
+  line-height: 1.2;
+  color: var(--dark-pink);
+  text-shadow: 0 3px 0 #ffc2da;
+}
+
+.message-ending {
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 1.22rem;
+  color: var(--dark-pink-deep);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.drive-status-pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: #ffe3ef;
+  color: var(--dark-pink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+/* =========================================================
    FOOTER
    ========================================================= */
 
@@ -1717,6 +1979,8 @@ body {
   .cue-grid { grid-template-columns: 1fr; gap: 20px; }
 
   .love-meter-card { padding: 34px 20px 30px; }
+  .message-card { padding: 48px 20px 28px; border-radius: 30px; }
+  .message-body { padding: 20px 16px; font-size: 0.98rem; }
 
   .gallery-modal-panel { padding: 20px 16px; border-radius: 26px; }
 
@@ -1728,9 +1992,4 @@ body {
   .lightbox-next { right: 24px; }
 
   .floating-gallery-widget { right: 14px; bottom: 14px; padding: 10px 15px; }
-}
-
-
-.message-card{
-  height: 600px;
 }

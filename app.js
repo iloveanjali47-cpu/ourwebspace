@@ -1,7 +1,22 @@
 /* =========================================================
    Shivam ♥ Anjali — Interactive 3D Love Website Script
-   (Sprite-cached 60fps hearts, smooth JS needle spin, rich UI)
+   (Sprite-cached 60fps hearts, lockscreen, Drive gallery)
    ========================================================= */
+
+/**
+ * LOCKSCREEN PASSCODE
+ */
+const LOCKSCREEN_CODE = "1011";
+
+/**
+ * GOOGLE DRIVE GALLERY CONFIG
+ * Paste your deployed Google Apps Script Web App URL below
+ * (see drive-apps-script.gs in this folder) to load & store
+ * all photos and videos directly in your Google Drive folder!
+ */
+const GOOGLE_DRIVE_CONFIG = {
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbycl_uPs7v1qAnQAdE2x03fWn0hOhgIUkviBPTz1m6Vzu-JWUGhHTAcCMYV8yEM5toqUw/exec",
+};
 
 /**
  * CUE CARDS DATA
@@ -11,7 +26,7 @@ const CUE_CARDS = [
   {
     emoji: "💭",
     question: "Who makes Shivam smile even on the hardest days?",
-    answer: "Always you, MY LOVE! Just one message or smile from you turns my whole day bright. ♥",
+    answer: "Always you, Anjali! Just one message or smile from you turns my whole day bright. ♥",
   },
   {
     emoji: "🌸",
@@ -21,22 +36,22 @@ const CUE_CARDS = [
   {
     emoji: "✨",
     question: "If I could relive one moment with you, which would it be?",
-    answer: "Every single moment we've laughed together — and honestly, I'm even more excited for all the memories still ahead of us! but if you ask me one it will be BNB ",
+    answer: "Every single moment we've laughed together — and honestly, I'm even more excited for all the memories still ahead of us!",
   },
   {
     emoji: "💌",
     question: "What's one promise Shivam will always keep?",
-    answer: "To always be with you to always listen to you, cheer for you, hold your hand, and remind you every day how deeply you are loved.",
+    answer: "To always listen to you, cheer for you, hold your hand, and remind you every day how deeply you are loved.",
   },
   {
     emoji: "🧸",
     question: "How much does Shivam love Anjali?",
-    answer: "More than all the stars in the sky, more than yesterday, and a little less than tomorrow. I LOVE U MERE BACHE! 💖",
+    answer: "More than all the stars in the sky, more than yesterday, and a little less than tomorrow. I LOVE U ANJALI! 💖",
   },
   {
     emoji: "🎀",
-    question: " ookk!!",
-    answer: "theek haiiiii 💕",
+    question: "Ready for your custom questions here?",
+    answer: "Tell me your favourite questions & inside jokes anytime and we'll put them right on these cute cards! 💕",
   },
 ];
 
@@ -414,9 +429,112 @@ function initInteractions() {
     { rootMargin: "-35% 0px -55% 0px" }
   );
 
-  ["hero", "cue-cards", "love-meter", "gallery-widget"].forEach((id) => {
+  ["hero", "cue-cards", "love-meter", "gallery-widget", "message-for-u"].forEach((id) => {
     const sec = document.getElementById(id);
     if (sec) navObserver.observe(sec);
+  });
+}
+
+/* =========================================================
+   4A. CUTE 3D LOCKSCREEN (PASSCODE: 1011)
+   ========================================================= */
+function initLockscreen() {
+  const overlay = document.getElementById("lockscreen");
+  const card = document.getElementById("lockscreen-card");
+  const dots = document.querySelectorAll("#pin-dots .pin-dot");
+  const feedback = document.getElementById("lockscreen-feedback");
+  const badge = document.getElementById("lock-icon-badge");
+  const keypad = document.getElementById("lockscreen-keypad");
+
+  if (!overlay || !card) return;
+
+  let entered = "";
+  let unlocked = false;
+  document.body.classList.add("is-locked");
+
+  function renderDots(isError = false) {
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle("is-filled", idx < entered.length);
+      dot.classList.toggle("is-error", isError);
+    });
+  }
+
+  function unlockSuccess() {
+    unlocked = true;
+    if (badge) {
+      badge.textContent = "💖";
+      badge.classList.add("is-open");
+    }
+    if (feedback) feedback.textContent = "Unlocked! Welcome Anjali 💖";
+
+    const rect = card.getBoundingClientRect();
+    window.spawnHeartBurst?.(rect.left + rect.width * 0.5, rect.top + rect.height * 0.35, 32);
+
+    setTimeout(() => {
+      overlay.classList.add("is-unlocked");
+      document.body.classList.remove("is-locked");
+    }, 420);
+  }
+
+  function wrongCode() {
+    renderDots(true);
+    card.classList.remove("is-wrong");
+    void card.offsetWidth;
+    card.classList.add("is-wrong");
+    if (feedback) feedback.textContent = "Wrong code 💔 Try again!";
+
+    setTimeout(() => {
+      entered = "";
+      renderDots(false);
+    }, 480);
+  }
+
+  function pushDigit(digit) {
+    if (unlocked || entered.length >= 4) return;
+    entered += digit;
+    renderDots(false);
+    if (feedback) feedback.textContent = "Type or tap the 4-digit code";
+
+    if (entered.length === 4) {
+      if (entered === LOCKSCREEN_CODE) {
+        unlockSuccess();
+      } else {
+        wrongCode();
+      }
+    }
+  }
+
+  function handleAction(action) {
+    if (unlocked) return;
+    if (action === "clear") {
+      entered = "";
+      renderDots(false);
+    } else if (action === "back") {
+      entered = entered.slice(0, -1);
+      renderDots(false);
+    }
+  }
+
+  keypad?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".key-btn");
+    if (!btn) return;
+    const key = btn.dataset.key;
+    if (key === "clear" || key === "back") {
+      handleAction(key);
+    } else if (/^\d$/.test(key)) {
+      pushDigit(key);
+    }
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (unlocked) return;
+    if (/^\d$/.test(e.key)) {
+      pushDigit(e.key);
+    } else if (e.key === "Backspace") {
+      handleAction("back");
+    } else if (e.key === "Escape") {
+      handleAction("clear");
+    }
   });
 }
 
@@ -713,7 +831,104 @@ async function seedStarterMemoriesIfNeeded() {
   }
 }
 
+function isDriveEnabled() {
+  return Boolean(GOOGLE_DRIVE_CONFIG.APPS_SCRIPT_URL && GOOGLE_DRIVE_CONFIG.APPS_SCRIPT_URL.trim());
+}
+
+function updateDriveStatusPill(label) {
+  const pill = document.getElementById("drive-status-pill");
+  if (pill) pill.textContent = label;
+}
+
+async function fetchDriveMedia() {
+  const url = `${GOOGLE_DRIVE_CONFIG.APPS_SCRIPT_URL}?action=list&_t=${Date.now()}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Drive list request failed");
+  const data = await res.json();
+  if (!Array.isArray(data.items)) return [];
+
+  return data.items.map((item) => ({
+    id: item.id,
+    name: item.name,
+    type: item.mimeType && item.mimeType.startsWith("video/") ? "video" : "image",
+    mimeType: item.mimeType || "image/jpeg",
+    caption: item.caption || item.name.replace(/\.[^/.]+$/, ""),
+    createdAt: item.createdAt || Date.now(),
+    url: item.viewUrl,
+    downloadUrl: item.downloadUrl,
+    isDrive: true,
+  }));
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || "");
+      const base64 = result.includes(",") ? result.split(",")[1] : result;
+      resolve(base64);
+    };
+    reader.onerror = () => reject(new Error("Failed to read file"));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadFileToDrive(file, caption) {
+  const base64 = await fileToBase64(file);
+  const res = await fetch(GOOGLE_DRIVE_CONFIG.APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      action: "upload",
+      name: file.name,
+      mimeType: file.type,
+      caption,
+      data: base64,
+    }),
+  });
+  if (!res.ok) throw new Error("Drive upload failed");
+  const result = await res.json();
+  if (!result.item) throw new Error(result.error || "Upload failed");
+  const item = result.item;
+  return {
+    id: item.id,
+    name: item.name,
+    type: item.mimeType && item.mimeType.startsWith("video/") ? "video" : "image",
+    mimeType: item.mimeType || file.type,
+    caption: item.caption || caption,
+    createdAt: item.createdAt || Date.now(),
+    url: item.viewUrl,
+    downloadUrl: item.downloadUrl,
+    isDrive: true,
+  };
+}
+
+async function deleteFileFromDrive(id) {
+  await fetch(GOOGLE_DRIVE_CONFIG.APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "delete", id }),
+  });
+}
+
 async function initGallery() {
+  bindGalleryEvents();
+
+  if (isDriveEnabled()) {
+    updateDriveStatusPill("☁️ Loading Google Drive...");
+    try {
+      mediaItems = await fetchDriveMedia();
+      updateDriveStatusPill("☁️ Synced with Google Drive");
+    } catch {
+      updateDriveStatusPill("⚠️ Drive error — using local mode");
+      showToast("Couldn't reach Google Drive right now");
+    }
+    updateGalleryStatsAndPreview();
+    renderGalleryGrid();
+    return;
+  }
+
+  updateDriveStatusPill("💾 Local mode (add Drive URL to sync)");
   dbInstance = await openMediaDB();
   const stored = await dbGetAll(dbInstance);
 
@@ -728,7 +943,6 @@ async function initGallery() {
     await seedStarterMemoriesIfNeeded();
   }
 
-  bindGalleryEvents();
   updateGalleryStatsAndPreview();
   renderGalleryGrid();
 }
@@ -848,33 +1062,60 @@ async function handleFilesAdded(fileList) {
   const customCaption = captionInput ? captionInput.value.trim() : "";
 
   let addedCount = 0;
-  for (const file of files) {
-    const type = file.type.startsWith("video/") ? "video" : "image";
-    const cleanBaseName = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ");
-    const record = {
-      id: `media-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      name: file.name,
-      type,
-      mimeType: file.type,
-      caption: customCaption || cleanBaseName || (type === "video" ? "Our Cute Video 🎬" : "Sweet Memory 💖"),
-      createdAt: Date.now() + addedCount,
-      blob: file,
-    };
 
-    await dbPut(dbInstance, record);
-    mediaItems.unshift({ ...record, url: URL.createObjectURL(file) });
-    addedCount += 1;
+  if (isDriveEnabled()) {
+    showToast(`Uploading ${files.length} file${files.length > 1 ? "s" : ""} to Google Drive... ☁️`);
+    for (const file of files) {
+      const type = file.type.startsWith("video/") ? "video" : "image";
+      const cleanBaseName = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ");
+      const caption = customCaption || cleanBaseName || (type === "video" ? "Our Cute Video 🎬" : "Sweet Memory 💖");
+      try {
+        const uploaded = await uploadFileToDrive(file, caption);
+        mediaItems.unshift(uploaded);
+        addedCount += 1;
+      } catch {
+        showToast(`Failed to upload "${file.name}" to Drive`);
+      }
+    }
+  } else {
+    for (const file of files) {
+      const type = file.type.startsWith("video/") ? "video" : "image";
+      const cleanBaseName = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ");
+      const record = {
+        id: `media-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        name: file.name,
+        type,
+        mimeType: file.type,
+        caption: customCaption || cleanBaseName || (type === "video" ? "Our Cute Video 🎬" : "Sweet Memory 💖"),
+        createdAt: Date.now() + addedCount,
+        blob: file,
+      };
+
+      await dbPut(dbInstance, record);
+      mediaItems.unshift({ ...record, url: URL.createObjectURL(file) });
+      addedCount += 1;
+    }
   }
 
   if (captionInput) captionInput.value = "";
   updateGalleryStatsAndPreview();
   renderGalleryGrid();
-  showToast(`Added ${addedCount} cute ${addedCount === 1 ? "memory" : "memories"}! ✨`);
+  if (addedCount > 0) {
+    showToast(
+      isDriveEnabled()
+        ? `Saved ${addedCount} ${addedCount === 1 ? "memory" : "memories"} to Google Drive! ☁️✨`
+        : `Added ${addedCount} cute ${addedCount === 1 ? "memory" : "memories"}! ✨`
+    );
+  }
 }
 
 function downloadMediaItem(item) {
   const a = document.createElement("a");
-  a.href = item.url;
+  a.href = item.downloadUrl || item.url;
+  if (item.isDrive) {
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  }
   a.download = item.name || `shivam-anjali-memory.${item.type === "video" ? "mp4" : "png"}`;
   document.body.appendChild(a);
   a.click();
@@ -887,8 +1128,16 @@ async function deleteMediaItem(id) {
   if (idx === -1) return;
 
   const [removed] = mediaItems.splice(idx, 1);
-  if (removed?.url) URL.revokeObjectURL(removed.url);
-  await dbDelete(dbInstance, id);
+  if (removed?.isDrive) {
+    try {
+      await deleteFileFromDrive(id);
+    } catch {
+      showToast("Could not delete from Google Drive");
+    }
+  } else {
+    if (removed?.url) URL.revokeObjectURL(removed.url);
+    await dbDelete(dbInstance, id);
+  }
 
   updateGalleryStatsAndPreview();
   renderGalleryGrid();
@@ -1122,6 +1371,7 @@ function showToast(message) {
    BOOT
    ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
+  initLockscreen();
   renderCueCards();
   init3DTilt();
   initInteractions();
