@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Anjali ♥ From Shivam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Continuous Diagonal Falling Dark Pink Hearts Background -->
+  <canvas id="hearts-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Ambient Floating Decorative Clouds & Sparkles -->
+  <div class="ambient-layer" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
+  </div>
+
+  <!-- Floating Navigation Pill -->
+  <nav class="floating-nav" aria-label="Primary Navigation">
+    <a href="#hero" class="nav-link active">Home</a>
+    <a href="#cue-cards" class="nav-link">Cue Cards</a>
+    <a href="#love-meter" class="nav-link">Love Meter</a>
+    <a href="#gallery-widget" class="nav-link">Gallery</a>
+    <button type="button" class="nav-pill-btn" id="nav-open-gallery">
+      <span class="btn-sparkle">✨</span> Memories
+    </button>
+  </nav>
+
+  <!-- Main Single-Page Content -->
+  <main class="page-wrapper">
+    <!-- HERO SECTION: Curved White Coloured Card -->
+    <header id="hero" class="hero-section">
+      <div class="hero-stage">
+        <!-- Floating Cute 3D Stickers Around Hero -->
+        <div class="cute-charm charm-tl" aria-hidden="true">💌</div>
+        <div class="cute-charm charm-tr" aria-hidden="true">🎀</div>
+        <div class="cute-charm charm-bl" aria-hidden="true">🌸</div>
+        <div class="cute-charm charm-br" aria-hidden="true">🧸</div>
+
+        <div class="hero-curved-card tilt-card" data-tilt-max="7">
+          <div class="hero-gloss" aria-hidden="true"></div>
+
+          <div class="couple-badge">
+            <span class="badge-name">Shivam</span>
+            <span class="badge-heart" aria-hidden="true">♥</span>
+            <span class="badge-name">Anjali</span>
+          </div>
+
+          <p class="hero-kicker">A little corner of the internet, made just for you</p>
+
+          <h1 class="hero-title">
+            <span class="love-line">I LOVE U ANJALI</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Every smile of yours makes my world softer, brighter, and infinitely happier.
+            Scroll down for little cue cards I made for us &amp; our cozy memory gallery.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#cue-cards" class="btn btn-primary">
+              <span>Explore Cue Cards</span>
+              <span class="btn-icon" aria-hidden="true">↓</span>
+            </a>
+            <button type="button" class="btn btn-secondary" id="hero-open-gallery">
+              <span class="btn-icon" aria-hidden="true">📸</span>
+              <span>Open Gallery</span>
+            </button>
+            <button type="button" class="btn btn-love" id="send-love-btn" title="Send a burst of hearts!">
+              <span aria-hidden="true">💖</span>
+              <span>Tap for Love</span>
+            </button>
+          </div>
+
+          <div class="hero-love-counter" id="love-counter" aria-live="polite">
+            Made with endless love by <strong>Shivam</strong> ♥
+          </div>
+
+          <!-- Curved White Organic Bottom Wave -->
+          <svg
+            class="hero-bottom-curve"
+            viewBox="0 0 1200 90"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0,0 L1200,0 L1200,25 C980,95 760,95 600,55 C440,15 220,95 0,35 Z"
+              fill="#ffffff"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <a href="#cue-cards" class="scroll-hint" aria-label="Scroll to Cue Cards">
+        <span>Scroll down</span>
+        <span class="scroll-arrow" aria-hidden="true">⌄</span>
+      </a>
+    </header>
+
+    <!-- CUE CARDS SECTION -->
+    <section id="cue-cards" class="section cue-section">
+      <div class="section-header reveal">
+        <span class="section-pill">💌 Little Q&amp;As</span>
+        <h2 class="section-title">Cute Cue Cards For Us</h2>
+        <p class="section-desc">
+          Tap or click any floating card to flip it in 3D and reveal the sweet answer inside.
+        </p>
+        <div class="cue-controls">
+          <button type="button" class="btn-mini" id="flip-all-btn">Flip All Cards</button>
+          <button type="button" class="btn-mini btn-mini-ghost" id="reset-cards-btn">Reset All</button>
+        </div>
+      </div>
+
+      <div class="cue-grid" id="cue-grid" role="list">
+        <!-- Cue cards are rendered dynamically from app.js -->
+      </div>
+    </section>
+
+    <!-- SHIVAM'S LOVE METER SECTION -->
+    <section id="love-meter" class="section love-meter-section">
+      <div class="love-meter-card tilt-card reveal" data-tilt-max="5" id="love-meter-card">
+        <div class="meter-header">
+          <span class="section-pill">💘 Official Love Detector</span>
+          <h2 class="section-title">Shivam's Love Meter</h2>
+          <p class="section-desc">
+            Enter your name below to see how much Shivam loves you!
+          </p>
+        </div>
+
+        <form class="meter-form" id="love-meter-form" autocomplete="off">
+          <input
+            type="text"
+            id="love-meter-input"
+            class="meter-input"
+            placeholder="Type your name here..."
+            aria-label="Enter your name"
+            maxlength="40"
+            required
+          />
+          <button type="submit" class="btn btn-primary" id="love-meter-btn">
+            <span>Check Reading</span>
+            <span aria-hidden="true">💘</span>
+          </button>
+        </form>
+
+        <div class="gauge-stage" id="gauge-stage">
+          <svg class="gauge-svg" viewBox="0 0 320 190" aria-hidden="true">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffc1da" />
+                <stop offset="50%" stop-color="#f06292" />
+                <stop offset="100%" stop-color="#c2185b" />
+              </linearGradient>
+            </defs>
+            <!-- Track Arc -->
+            <path
+              d="M 35 160 A 125 125 0 0 1 285 160"
+              fill="none"
+              stroke="#ffe0ec"
+              stroke-width="24"
+              stroke-linecap="round"
+            />
+            <!-- Active Coloured Arc -->
+            <path
+              id="gauge-arc"
+              d="M 35 160 A 125 125 0 0 1 285 160"
+              fill="none"
+              stroke="url(#gaugeGrad)"
+              stroke-width="24"
+              stroke-linecap="round"
+              stroke-dasharray="393"
+              stroke-dashoffset="393"
+            />
+            <!-- Scale Labels -->
+            <text x="26" y="183" class="gauge-tick">0%</text>
+            <text x="160" y="24" text-anchor="middle" class="gauge-tick">50%</text>
+            <text x="294" y="183" text-anchor="end" class="gauge-tick">∞</text>
+          </svg>
+
+          <!-- Spinning 3D Needle -->
+          <div class="gauge-needle-wrap" id="gauge-needle-wrap">
+            <div class="gauge-needle"></div>
+          </div>
+          <div class="gauge-pivot">♥</div>
+        </div>
+
+        <div class="meter-readout" id="meter-readout" aria-live="polite">
+          <div class="meter-score" id="meter-score">0%</div>
+          <p class="meter-result-text" id="meter-result-text">
+            Type a name and press Check Reading!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY WIDGET SECTION -->
+    <section id="gallery-widget" class="section gallery-widget-section">
+      <div class="gallery-widget-card tilt-card reveal" data-tilt-max="6">
+        <div class="widget-left">
+          <span class="section-pill">🎞️ Our Memory Box</span>
+          <h2 class="widget-title">Shivam &amp; Anjali's Gallery</h2>
+          <p class="widget-desc">
+            Keep all our favourite photos and videos in one cozy pink place.
+            Add new moments anytime and download your favourites with a single tap!
+          </p>
+
+          <div class="widget-stats">
+            <div class="stat-chip">
+              <span class="stat-num" id="photo-count">0</span>
+              <span class="stat-label">Photos</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num" id="video-count">0</span>
+              <span class="stat-label">Videos</span>
+            </div>
+          </div>
+
+          <div class="widget-actions">
+            <button type="button" class="btn btn-primary" id="widget-open-gallery">
+              <span>Open Gallery</span>
+              <span class="btn-icon" aria-hidden="true">✨</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="widget-quick-upload">
+              <span class="btn-icon" aria-hidden="true">＋</span>
+              <span>Add Photo / Video</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="widget-right" id="widget-preview-stack" role="button" tabindex="0" aria-label="Open Gallery Preview">
+          <div class="polaroid-stack">
+            <div class="mini-polaroid p-back-left">
+              <div class="mini-photo-art art-1">🌸</div>
+              <span>Sweet Moments</span>
+            </div>
+            <div class="mini-polaroid p-back-right">
+              <div class="mini-photo-art art-2">🎬</div>
+              <span>Our Videos</span>
+            </div>
+            <div class="mini-polaroid p-front" id="widget-front-polaroid">
+              <div class="mini-photo-art art-3">💕</div>
+              <span>Shivam ♥ Anjali</span>
+            </div>
+          </div>
+          <span class="stack-hint">Click to open gallery</span>
+        </div>
+      </div>
+    </section>
+
+<div class="cue-card message-card section">
+      <div class="cue-face cue-front">
+          <h3>Message For U💌</h3>
+        <span class="cue-question">Hiii mere bache ❤️<br>
+How are you? Hope you are doing great i just want to share my feelings with you through this small msg and i will try best mai jitna feel krta hu uska atleast 1% bta pau sooooo when I first met you, I had no idea I was gonna get this attached to you 
+As the days went by I could feel myself slowly falling in love with you sooo sooo sooo fucking hard I think about you all the time from the moment I wake up to the moment I fall sleep every second every min every hour I think about you I realize that you are the one that holds the key to my heart Seeing your smile literally changes my whole day Just know I will never let go of you and my feelings will never disappear I wish I was able to explain how wonderful you are to me i can  look at you whole day and never get tired of your beauty the sounds of your voice gives me butterflies How hearing your laugh makes me smile I wish I could also tell you how much I love you  but kasam se yrr mere pass words nhi hai 
+And even if I could put the words together to tell you these things it wouldn't come anywhere near to show you how much you mean to me. i may not be the most perfect boy or the most amazing person but i'll put my all into our relationship i will be always available for you no matter how hard life gets mai hamesha sath milu ga puri duniya bhi agar apke khilaf hogi to mai puri duniya ke khilaf hou ga <br>
+I <br>
+LOVE <br>
+YOU <br>
+MERE BACHE💗 <br>
+I love you soooooooooooooooooooooooooooooooooooooooooooooo much💗💗</span>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer reveal">
+      <div class="footer-card">
+        <p class="footer-line">
+          Forever yours, <strong>Shivam</strong> <span class="pulse-heart">♥</span> <strong>Anjali</strong>
+        </p>
+        <p class="footer-sub">I LOVE U ANJALI — today, tomorrow, and always.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- FLOATING CORNER GALLERY WIDGET BUTTON -->
+  <button
+    type="button"
+    class="floating-gallery-widget"
+    id="floating-gallery-btn"
+    aria-label="Open Photo and Video Gallery"
+  >
+    <span class="fgw-icon" aria-hidden="true">📸</span>
+    <span class="fgw-text">Gallery</span>
+    <span class="fgw-badge" id="floating-gallery-count">0</span>
+  </button>
+
+  <!-- HIDDEN FILE INPUT FOR UPLOADING PHOTOS & VIDEOS -->
+  <input
+    type="file"
+    id="media-upload-input"
+    accept="image/*,video/*"
+    multiple
+    hidden
+  />
+
+  <!-- GALLERY MODAL -->
+  <div
+    class="modal-backdrop"
+    id="gallery-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gallery-modal-title"
+    aria-hidden="true"
+  >
+    <div class="gallery-modal-panel">
+      <div class="gallery-modal-header">
+        <div>
+          <h2 id="gallery-modal-title" class="gallery-modal-title">
+            ✨ Our Photo &amp; Video Gallery
+          </h2>
+          <p class="gallery-modal-sub">
+            Add cute photos &amp; videos, click to view full-screen, or download anytime.
+          </p>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-gallery-btn" aria-label="Close Gallery">
+          ✕
+        </button>
+      </div>
+
+      <div class="gallery-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter gallery items">
+          <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
+            All
+          </button>
+          <button type="button" class="filter-tab" data-filter="image" role="tab" aria-selected="false">
+            Photos
+          </button>
+          <button type="button" class="filter-tab" data-filter="video" role="tab" aria-selected="false">
+            Videos
+          </button>
+        </div>
+
+        <div class="gallery-upload-controls">
+          <input
+            type="text"
+            id="caption-input"
+            class="caption-input"
+            placeholder="Optional cute caption for new uploads..."
+            maxlength="80"
+          />
+          <button type="button" class="btn btn-primary btn-sm" id="modal-upload-btn">
+            <span>＋ Add Photos / Videos</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Drag & Drop Zone -->
+      <div class="dropzone" id="gallery-dropzone">
+        <span class="dropzone-icon" aria-hidden="true">🌷</span>
+        <span>Drag &amp; drop photos or videos here, or click <strong>Add Photos / Videos</strong></span>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Media items rendered dynamically -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="gallery-empty" id="gallery-empty" hidden>
+        <div class="empty-emoji">🎀</div>
+        <h3>No memories in this tab yet</h3>
+        <p>Add your favourite photos or videos of Shivam &amp; Anjali to fill this box with love!</p>
+        <button type="button" class="btn btn-primary btn-sm" id="empty-upload-btn">
+          ＋ Add First Memory       
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN LIGHTBOX VIEWER -->
+  <div
+    class="lightbox-backdrop"
+    id="lightbox-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Media Preview"
+    aria-hidden="true"
+  >
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous item">
+      ‹
+    </button>
+
+    <div class="lightbox-card">
+      <button type="button" class="icon-close-btn lightbox-close" id="lightbox-close" aria-label="Close preview">
+        ✕
+      </button>
+      <div class="lightbox-media-wrap" id="lightbox-media-wrap"></div>
+      <div class="lightbox-footer">
+        <div class="lightbox-meta">
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+          <span class="lightbox-date" id="lightbox-date"></span>
+        </div>
+        <div class="lightbox-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="lightbox-download-btn">
+            ⬇ Download
+          </button>
+          <button type="button" class="btn btn-danger btn-sm" id="lightbox-delete-btn">
+            🗑 Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next item">
+      ›
+    </button>
+  </div>
+
+  <!-- Cute Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
