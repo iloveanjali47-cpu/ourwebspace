@@ -26,7 +26,7 @@ const CUE_CARDS = [
   {
     emoji: "💭",
     question: "Who makes Shivam smile even on the hardest days?",
-    answer: "Always you, Anjali! Just one message or smile from you turns my whole day bright. ♥",
+    answer: "Always you, mera bache! Just one message or smile from you turns my whole day bright. ♥",
   },
   {
     emoji: "🌸",
@@ -36,22 +36,22 @@ const CUE_CARDS = [
   {
     emoji: "✨",
     question: "If I could relive one moment with you, which would it be?",
-    answer: "Every single moment we've laughed together — and honestly, I'm even more excited for all the memories still ahead of us!",
+    answer: "Every single moment we've laughed together — and honestly, I'm even more excited for all the memories still ahead of us but if you ask me one it will be bnb!",
   },
   {
     emoji: "💌",
     question: "What's one promise Shivam will always keep?",
-    answer: "To always listen to you, cheer for you, hold your hand, and remind you every day how deeply you are loved.",
+    answer: "To always be with you,to always listen to you, cheer for you, hold your hand, and remind you every day how deeply you are loved.",
   },
   {
     emoji: "🧸",
     question: "How much does Shivam love Anjali?",
-    answer: "More than all the stars in the sky, more than yesterday, and a little less than tomorrow. I LOVE U ANJALI! 💖",
+    answer: "More than all the stars in the sky, more than yesterday, and a little less than tomorrow. I LOVE U mere bache! 💖",
   },
   {
     emoji: "🎀",
-    question: "Ready for your custom questions here?",
-    answer: "Tell me your favourite questions & inside jokes anytime and we'll put them right on these cute cards! 💕",
+    question: "ookk!!",
+    answer: "theek haiii💕",
   },
 ];
 
