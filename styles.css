@@ -1897,6 +1897,227 @@ body.is-locked {
 }
 
 /* =========================================================
+   NEW YEAR MESSAGE SECTION (SWIPEABLE)
+   ========================================================= */
+
+.new-year-section {
+  position: relative;
+  margin-bottom: 60px;
+}
+
+.new-year-container {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Swipe Button */
+.swipe-btn {
+  width: 100%;
+  padding: 24px 32px;
+  background: linear-gradient(135deg, var(--dark-pink-bright) 0%, var(--dark-pink) 100%);
+  border: 3px solid var(--white);
+  border-radius: var(--radius-xl);
+  color: var(--white);
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-3d-soft);
+  transition: all 0.4s var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+
+.swipe-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.swipe-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-3d-hover);
+}
+
+.swipe-btn:hover::before {
+  transform: translateX(100%);
+}
+
+.swipe-btn:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+.swipe-text {
+  flex: 1;
+  text-align: center;
+}
+
+.swipe-arrow {
+  font-size: 1.8rem;
+  animation: swipeHint 1.5s ease-in-out infinite;
+}
+
+@keyframes swipeHint {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+
+.swipe-counter {
+  font-size: 1.4rem;
+}
+
+/* Hidden Message Card */
+.new-year-card {
+  position: relative;
+  display: none;
+  background: linear-gradient(180deg, #ffffff 0%, #fff4f9 100%);
+  border-radius: var(--radius-xl);
+  border: 3px solid var(--white);
+  padding: 44px 36px 36px;
+  box-shadow: var(--shadow-3d-soft);
+}
+
+.new-year-card.is-visible {
+  display: block;
+  animation: newYearSlideIn 0.6s var(--ease-spring) both;
+}
+
+@keyframes newYearSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.swipe-btn.is-hidden {
+  display: none;
+}
+
+.new-year-seal {
+  position: absolute;
+  top: -18px;
+  right: 32px;
+  font-size: 2.4rem;
+  background: var(--white);
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(194, 24, 91, 0.25);
+}
+
+.new-year-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.new-year-body {
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rose-soft) var(--blush-tint);
+}
+
+.new-year-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.new-year-body::-webkit-scrollbar-track {
+  background: var(--blush-tint);
+  border-radius: 10px;
+}
+
+.new-year-body::-webkit-scrollbar-thumb {
+  background: var(--rose-soft);
+  border-radius: 10px;
+}
+
+.new-year-body::-webkit-scrollbar-thumb:hover {
+  background: var(--dark-pink-bright);
+}
+
+.new-year-greeting {
+  font-family: "Pacifico", cursive;
+  font-size: 1.5rem;
+  color: var(--dark-pink);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.new-year-body p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-main);
+  margin-bottom: 16px;
+}
+
+.new-year-ending {
+  font-weight: 700;
+  color: var(--dark-pink);
+  text-align: center;
+  margin-top: 20px;
+}
+
+.new-year-climax {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 28px 0;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--blush-tint) 0%, #ffe0ec 100%);
+  border-radius: var(--radius-lg);
+}
+
+.new-year-climax span {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--dark-pink);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  animation: fadeInUp 0.6s var(--ease-bounce) backwards;
+}
+
+.new-year-climax span:nth-child(1) { animation-delay: 0.1s; }
+.new-year-climax span:nth-child(2) { animation-delay: 0.2s; }
+.new-year-climax span:nth-child(3) { animation-delay: 0.3s; }
+.new-year-climax span:nth-child(4) { animation-delay: 0.4s; }
+.new-year-climax span:nth-child(5) { animation-delay: 0.5s; }
+.new-year-climax span:nth-child(6) { animation-delay: 0.6s; }
+.new-year-climax span:nth-child(7) { animation-delay: 0.7s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.close-new-year-btn {
+  margin-top: 20px;
+  width: 100%;
+}
+
+/* =========================================================
    TOAST NOTIFICATIONS
    ========================================================= */
 
@@ -1981,6 +2202,10 @@ body.is-locked {
   .love-meter-card { padding: 34px 20px 30px; }
   .message-card { padding: 48px 20px 28px; border-radius: 30px; }
   .message-body { padding: 20px 16px; font-size: 0.98rem; }
+
+  .swipe-btn { padding: 18px 20px; font-size: 1.05rem; }
+  .new-year-card { padding: 38px 18px 26px; border-radius: 26px; }
+  .new-year-body { max-height: 420px; }
 
   .gallery-modal-panel { padding: 20px 16px; border-radius: 26px; }
 

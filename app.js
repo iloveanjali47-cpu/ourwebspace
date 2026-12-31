@@ -658,9 +658,8 @@ function initLoveMeter() {
 
     if (cleaned === "anjali") {
       triggerOverload("∞ INFINITE", "OVERLOAD! Shivam's love for Anjali is INFINITE 💖");
-    } else if (cleaned === "aditya") {
-      triggerOverload("∞+1 OVERLOAD", "more than anjali 🔥😂💖");
-    } else {
+    }
+    else {
       triggerZero();
     }
   });
@@ -1368,6 +1367,92 @@ function showToast(message) {
 }
 
 /* =========================================================
+   NEW YEAR MESSAGE SWIPE INTERACTION
+   ========================================================= */
+function initNewYearMessage() {
+  const swipeBtn = document.getElementById("swipe-btn");
+  const newYearCard = document.getElementById("new-year-card");
+  const closeBtn = document.getElementById("close-new-year-btn");
+
+  if (!swipeBtn || !newYearCard || !closeBtn) return;
+
+  let touchStartX = 0;
+  let touchEndX = 0;
+  let isDragging = false;
+
+  // Click to reveal
+  swipeBtn.addEventListener("click", () => {
+    swipeBtn.classList.add("is-hidden");
+    newYearCard.classList.add("is-visible");
+    showToast("Happy New Year! 🎉");
+  });
+
+  // Touch/Mouse swipe to reveal
+  const handleStart = (e) => {
+    isDragging = true;
+    touchStartX = e.type.includes("mouse") ? e.clientX : e.touches[0].clientX;
+  };
+
+  const handleMove = (e) => {
+    if (!isDragging) return;
+    const currentX = e.type.includes("mouse") ? e.clientX : e.touches[0].clientX;
+    const diff = currentX - touchStartX;
+
+    // Visual feedback while dragging
+    if (diff < 0) {
+      swipeBtn.style.transform = `translateX(${Math.max(diff, -100)}px)`;
+      swipeBtn.style.opacity = `${Math.max(1 - Math.abs(diff) / 200, 0.5)}`;
+    }
+  };
+
+  const handleEnd = (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    touchEndX = e.type.includes("mouse") ? e.clientX : e.changedTouches[0].clientX;
+
+    const swipeDistance = touchStartX - touchEndX;
+
+    // If swiped left more than 100px, reveal the card
+    if (swipeDistance > 100) {
+      swipeBtn.classList.add("is-hidden");
+      newYearCard.classList.add("is-visible");
+      showToast("Happy New Year! 🎉");
+    } else {
+      // Reset button position
+      swipeBtn.style.transform = "";
+      swipeBtn.style.opacity = "";
+    }
+  };
+
+  // Add touch events
+  swipeBtn.addEventListener("touchstart", handleStart, { passive: true });
+  swipeBtn.addEventListener("touchmove", handleMove, { passive: true });
+  swipeBtn.addEventListener("touchend", handleEnd, { passive: true });
+
+  // Add mouse events for desktop
+  swipeBtn.addEventListener("mousedown", handleStart);
+  swipeBtn.addEventListener("mousemove", handleMove);
+  swipeBtn.addEventListener("mouseup", handleEnd);
+  swipeBtn.addEventListener("mouseleave", () => {
+    if (isDragging) {
+      isDragging = false;
+      swipeBtn.style.transform = "";
+      swipeBtn.style.opacity = "";
+    }
+  });
+
+  // Close button
+  closeBtn.addEventListener("click", () => {
+    newYearCard.classList.remove("is-visible");
+    setTimeout(() => {
+      swipeBtn.classList.remove("is-hidden");
+      swipeBtn.style.transform = "";
+      swipeBtn.style.opacity = "";
+    }, 600);
+  });
+}
+
+/* =========================================================
    BOOT
    ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
@@ -1377,4 +1462,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initInteractions();
   initLoveMeter();
   initGallery();
+  initNewYearMessage();
 });
